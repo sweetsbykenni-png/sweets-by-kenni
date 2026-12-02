@@ -1,0 +1,136 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sweets by Kenni | Order Request</title>
+<style>
+:root{--pink:#df438d;--gold:#c9a34e;--ink:#191319}
+*{box-sizing:border-box}
+body{margin:0;background:#100d10;font-family:Arial,sans-serif;color:var(--ink)}
+.wrap{max-width:850px;margin:auto;padding:28px 16px 48px}
+header{text-align:center;color:#f5d88e;padding:12px 0 25px}
+.logo{font:italic clamp(38px,7vw,64px) Georgia,serif}
+.sub{color:white;letter-spacing:5px;font-size:13px;margin-top:8px}
+.card{background:linear-gradient(145deg,#fffafd,#ffeaf3);border:2px solid var(--gold);border-radius:24px;padding:30px}
+.intro{text-align:center;margin-bottom:25px}
+.intro h1{font:30px Georgia,serif}
+.intro p{color:#756b72;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px 20px}
+.field{display:flex;flex-direction:column;gap:8px}
+.full{grid-column:1/-1}
+label,.legend{font-weight:bold;font-size:14px}
+.req{color:#d62972}
+input,select,textarea{font:inherit;width:100%;padding:13px;border:1.5px solid #e78ab6;border-radius:11px;background:white;color:#191319}
+textarea{min-height:85px}
+.choices{display:flex;gap:10px;flex-wrap:wrap}
+.choice{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid #e78ab6;background:white;border-radius:11px;flex:1;min-width:165px;font-weight:normal}
+.choice input,.ack input{width:auto;accent-color:var(--pink)}
+.checkgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.policy{margin:22px 0;padding:14px;background:white;border-left:4px solid var(--gold);border-radius:8px;font-size:13px;line-height:1.5}
+.ack{display:flex;gap:10px;align-items:flex-start;font-size:13px}
+button{display:block;margin:23px auto 0;padding:15px 38px;border:2px solid var(--gold);border-radius:50px;background:linear-gradient(90deg,#cf2878,#ed69a8);color:white;font:bold 18px Georgia,serif;cursor:pointer}
+footer{text-align:center;color:#d2c5cd;font-size:12px;line-height:1.5;margin-top:20px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.checkgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="logo">Sweets by Kenni</div>
+<div class="sub">ORDER REQUEST FORM</div>
+</header>
+<main class="card">
+<div class="intro">
+<h1>Let's make your day sweeter</h1>
+<p>Fill out the form below to request your treats.<br>We'll contact you to confirm your order.</p>
+</div>
+
+<form action="https://formspree.io/f/myewrodr" method="POST">
+<input type="hidden" name="_subject" value="New Sweets by Kenni order request">
+
+<div class="grid">
+<div class="field">
+<label for="first">First name *</label>
+<input id="first" name="first_name" required>
+</div>
+<div class="field">
+<label for="last">Last name *</label>
+<input id="last" name="last_name" required>
+</div>
+<div class="field">
+<label for="email">Email *</label>
+<input id="email" name="email" type="email" required>
+</div>
+<div class="field">
+<label for="phone">Phone number *</label>
+<input id="phone" name="phone" type="tel" required>
+</div>
+
+<div class="field full">
+<span class="legend">What type of order are you placing? *</span>
+<div class="choices">
+<label class="choice"><input type="radio" name="order_type" value="School order" required> School order</label>
+<label class="choice"><input type="radio" name="order_type" value="Outside-school order"> Outside-school order</label>
+</div>
+</div>
+
+<div class="field full">
+<span class="legend">Select your treats *</span>
+<div class="checkgrid">
+<label class="choice"><input type="checkbox" name="treats" value="Cookie Monster"> Cookie Monster</label>
+<label class="choice"><input type="checkbox" name="treats" value="Chocolate"> Chocolate</label>
+<label class="choice"><input type="checkbox" name="treats" value="Red Velvet"> Red Velvet</label>
+<label class="choice"><input type="checkbox" name="treats" value="S'mores"> S'mores</label>
+<label class="choice"><input type="checkbox" name="treats" value="Strawberry"> Strawberry</label>
+<label class="choice"><input type="checkbox" name="treats" value="Brownie"> Brownie</label>
+</div>
+</div>
+
+<div class="field">
+<label for="quantity">Quantity *</label>
+<input id="quantity" name="quantity" type="number" min="1" required>
+</div>
+<div class="field">
+<label for="date">Requested pickup date *</label>
+<input id="date" name="pickup_date" type="date" required>
+</div>
+<div class="field">
+<label for="time">Preferred pickup time *</label>
+<input id="time" name="pickup_time" type="time" required>
+</div>
+<div class="field">
+<label for="payment">Payment status</label>
+<select id="payment" name="payment_status">
+<option value="">Select one</option>
+<option value="Paid">Paid</option>
+<option value="Pay at pickup">Pay at pickup</option>
+</select>
+</div>
+<div class="field full">
+<label for="allergies">Allergy information</label>
+<textarea id="allergies" name="allergy_information"></textarea>
+</div>
+<div class="field full">
+<label for="notes">Additional notes</label>
+<textarea id="notes" name="additional_notes"></textarea>
+</div>
+</div>
+
+<div class="policy">
+<strong>Order timing:</strong> School orders must be requested at least 3 days in advance. Outside-school orders must be requested at least 1 week in advance. Submitting this form does not automatically confirm your order. Please wait for confirmation before making pickup arrangements.
+</div>
+
+<label class="ack">
+<input type="checkbox" name="order_acknowledgment" value="I understand" required>
+<span>I understand this is an order request and my order is not confirmed until Sweets by Kenni contacts me.</span>
+</label>
+
+<button type="submit">Submit Order Request</button>
+</form>
+</main>
+<footer>Thank you for supporting Sweets by Kenni 🩷<br>Please wait for confirmation before arranging pickup.</footer>
+</div>
+</body>
+</html>
